@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cập nhật người dùng</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>Cập nhật người dùng</h1>
+    <nav>
+      <a href="/crud">Thêm mới</a>
+      <a href="/get-crud">Danh sách</a>
+    </nav>
+  </header>
+
+  <main class="card">
+    <h2>Sửa thông tin #<%= user.id %></h2>
+    <form action="/put-crud" method="POST" class="form-grid">
+      <input type="hidden" name="id" value="<%= user.id %>" />
+      <label>Họ <input type="text" name="firstName" value="<%= user.firstName || '' %>" required /></label>
+      <label>Tên <input type="text" name="lastName" value="<%= user.lastName || '' %>" required /></label>
+      <label>Email <input type="email" name="email" value="<%= user.email || '' %>" readonly class="readonly" /></label>
+      <label>Địa chỉ <input type="text" name="address" value="<%= user.address || '' %>" /></label>
+      <label>Số điện thoại <input type="text" name="phonenumber" value="<%= user.phonenumber || '' %>" /></label>
+      <fieldset class="fieldset-inline">
+        <legend>Giới tính</legend>
+        <label><input type="radio" name="gender" value="1" <%= user.gender ? 'checked' : '' %> /> Nam</label>
+        <label><input type="radio" name="gender" value="0" <%= !user.gender ? 'checked' : '' %> /> Nữ</label>
+      </fieldset>
+      <label>
+        Vai trò
+        <select name="roleId">
+          <option value="R1" <%= user.roleId === 'R1' ? 'selected' : '' %>>Admin</option>
+          <option value="R2" <%= user.roleId === 'R2' ? 'selected' : '' %>>Giảng viên</option>
+          <option value="R3" <%= user.roleId === 'R3' ? 'selected' : '' %>>Sinh viên</option>
+        </select>
+      </label>
+      <button type="submit" class="btn primary">Cập nhật</button>
+    </form>
+  </main>
+</body>
+</html>

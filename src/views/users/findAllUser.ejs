@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh sách người dùng</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>Danh sách người dùng</h1>
+    <nav>
+      <a href="/crud">Thêm mới</a>
+      <a href="/get-crud">Danh sách</a>
+    </nav>
+  </header>
+
+  <main class="card">
+    <% if (!dataTable || dataTable.length === 0) { %>
+      <p class="muted">Chưa có dữ liệu. <a href="/crud">Thêm người dùng</a></p>
+    <% } else { %>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Họ</th>
+              <th>Tên</th>
+              <th>Email</th>
+              <th>Địa chỉ</th>
+              <th>SĐT</th>
+              <th>Giới tính</th>
+              <th>Vai trò</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% dataTable.forEach(function(row) { %>
+              <tr>
+                <td><%= row.id %></td>
+                <td><%= row.firstName %></td>
+                <td><%= row.lastName %></td>
+                <td><%= row.email %></td>
+                <td><%= row.address || '' %></td>
+                <td><%= row.phonenumber || '' %></td>
+                <td><%= row.gender ? 'Nam' : 'Nữ' %></td>
+                <td><%= row.roleId || '' %></td>
+                <td class="actions">
+                  <a class="btn small" href="/edit-crud?id=<%= row.id %>">Sửa</a>
+                  <a class="btn small danger" href="/delete-crud?id=<%= row.id %>" onclick="return confirm('Xóa người dùng này?');">Xóa</a>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>
